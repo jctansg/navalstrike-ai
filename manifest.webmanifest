@@ -1,0 +1,18 @@
+{
+  "name": "NavalStrike AI",
+  "short_name": "NavalStrike",
+  "description": "A naval strike game on two 10×10 grids in your browser. Hide a fleet of five ships and sink the AI's fleet — play against a built-in gunnery engine or any OpenAI-compatible AI model.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5eddf",
+  "theme_color": "#8a4a22",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

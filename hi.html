@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NavalStrike AI — AI से नौसैनिक स्ट्राइक खेलें</title>
+<meta name="description" content="दो 10×10 ग्रिड पर नौसैनिक स्ट्राइक खेल: अपनी पाँच जहाज़ों का बेड़ा छिपाएँ, फिर निर्देशांक देकर AI के बेड़े को डुबोएँ — पहले आपका पूरा डूबे। हर शॉट जाँचा जाता है, हिट, मिस और डूबने का पूरा रिकॉर्ड रहता है।">
+<meta name="keywords" content="naval strike game, naval combat game, fleet game, play naval strike online, AI naval game, BYOK AI, private naval game">
+<meta name="author" content="AIKit">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f5eddf">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://jctansg.github.io/navalstrike-ai/hi.html">
+<link rel="alternate" hreflang="en" href="https://jctansg.github.io/navalstrike-ai/">
+<link rel="alternate" hreflang="zh" href="https://jctansg.github.io/navalstrike-ai/zh.html">
+<link rel="alternate" hreflang="hi" href="https://jctansg.github.io/navalstrike-ai/hi.html">
+<link rel="alternate" hreflang="es" href="https://jctansg.github.io/navalstrike-ai/es.html">
+<link rel="alternate" hreflang="fr" href="https://jctansg.github.io/navalstrike-ai/fr.html">
+<link rel="alternate" hreflang="id" href="https://jctansg.github.io/navalstrike-ai/id.html">
+<link rel="alternate" hreflang="pt" href="https://jctansg.github.io/navalstrike-ai/pt.html">
+<link rel="alternate" hreflang="ru" href="https://jctansg.github.io/navalstrike-ai/ru.html">
+<link rel="alternate" hreflang="ar" href="https://jctansg.github.io/navalstrike-ai/ar.html">
+<link rel="alternate" hreflang="ja" href="https://jctansg.github.io/navalstrike-ai/ja.html">
+<link rel="alternate" hreflang="ko" href="https://jctansg.github.io/navalstrike-ai/ko.html">
+<link rel="alternate" hreflang="vn" href="https://jctansg.github.io/navalstrike-ai/vn.html">
+<link rel="alternate" hreflang="x-default" href="https://jctansg.github.io/navalstrike-ai/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jctansg.github.io/navalstrike-ai/hi.html">
+<meta property="og:title" content="NavalStrike AI — AI से नौसैनिक स्ट्राइक खेलें">
+<meta property="og:description" content="दो 10×10 ग्रिड पर नौसैनिक स्ट्राइक खेल: अपनी पाँच जहाज़ों का बेड़ा छिपाएँ, फिर निर्देशांक देकर AI के बेड़े को डुबोएँ — पहले आपका पूरा डूबे। हर शॉट जाँचा जाता है, हिट, मिस और डूबने का पूरा रिकॉर्ड रहता है।">
+<meta property="og:site_name" content="AIKit">
+<meta property="og:locale" content="hi_IN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="ar_SA">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:image" content="https://jctansg.github.io/navalstrike-ai/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="NavalStrike AI — two 10×10 naval grids in your browser, with a built-in gunnery engine or your own AI endpoint as the opponent">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NavalStrike AI — AI से नौसैनिक स्ट्राइक खेलें">
+<meta name="twitter:description" content="दो 10×10 ग्रिड पर नौसैनिक स्ट्राइक खेल: अपनी पाँच जहाज़ों का बेड़ा छिपाएँ, फिर निर्देशांक देकर AI के बेड़े को डुबोएँ — पहले आपका पूरा डूबे। हर शॉट जाँचा जाता है, हिट, मिस और डूबने का पूरा रिकॉर्ड रहता है।">
+<meta name="twitter:image" content="https://jctansg.github.io/navalstrike-ai/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "url": "https://jctansg.github.io/navalstrike-ai/hi.html",
+  "inLanguage": "hi",
+  "name": "NavalStrike AI",
+  "description": "दो 10×10 ग्रिड पर नौसैनिक स्ट्राइक खेल: अपनी पाँच जहाज़ों का बेड़ा छिपाएँ, फिर निर्देशांक देकर AI के बेड़े को डुबोएँ — पहले आपका पूरा डूबे। हर शॉट जाँचा जाता है, हिट, मिस और डूबने का पूरा रिकॉर्ड रहता है।",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Full naval strike rules with a built-in local engine — no setup needed",
+    "Place ships by tap, drag or shuffle, with rotate and random-fleet helpers",
+    "Optional AI opponent via your own OpenAI-compatible endpoint",
+    "Every AI call validated against the squares it has not fired at",
+    "Private by default — everything stays in your browser"
+  ]
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%3E%3Crect%20width='40'%20height='40'%20rx='11'%20fill='%238a4a22'/%3E%3Cpath%20d='M11%2026h18l-3%205H14z'%20fill='%23f6ead0'/%3E%3Crect%20x='19'%20y='10'%20width='3'%20height='12'%20fill='%23f6ead0'/%3E%3Ccircle%20cx='20.5'%20cy='8.5'%20r='2.2'%20fill='none'%20stroke='%23f6ead0'%20stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="bar">
+    <div class="brand">
+      <span class="seal" aria-hidden="true">⚓</span>
+      <span class="brandText">
+        <b data-i18n="brand.name">NavalStrike AI</b>
+      </span>
+    </div>
+    <div class="barRight">
+      <button class="statusPill" id="statusPill" type="button" hidden title="AI settings" data-i18n-attr="title:status.pillTitle">
+        <i></i><span id="statusText">Local engine</span>
+      </button>
+      <button class="btn primary connectBtn" id="connectBtn" type="button" hidden>
+        <svg class="connectIco" viewBox="5 1 14 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+        <span class="connectTxt" data-i18n="connect.btn">Connect your AI</span><span class="connectShort">AI</span>
+      </button>
+      <div class="lang-select" id="langSelect">
+        <button class="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+          <span class="lang-full">English</span><span class="lang-code">EN</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <ul class="lang-menu" role="listbox" hidden>
+          <li role="option" data-value="index.html" data-full="English" data-code="EN" aria-selected="false">English</li>
+          <li role="option" data-value="zh.html" data-full="中文" data-code="ZH" aria-selected="false">中文</li>
+          <li role="option" data-value="hi.html" data-full="हिन्दी" data-code="HI" aria-selected="true">हिन्दी</li>
+          <li role="option" data-value="es.html" data-full="Español" data-code="ES" aria-selected="false">Español</li>
+          <li role="option" data-value="fr.html" data-full="Français" data-code="FR" aria-selected="false">Français</li>
+          <li role="option" data-value="id.html" data-full="Bahasa Indonesia" data-code="ID" aria-selected="false">Bahasa Indonesia</li>
+          <li role="option" data-value="pt.html" data-full="Português" data-code="PT" aria-selected="false">Português</li>
+          <li role="option" data-value="ru.html" data-full="Русский" data-code="RU" aria-selected="false">Русский</li>
+          <li role="option" data-value="ar.html" data-full="العربية" data-code="AR" aria-selected="false">العربية</li>
+          <li role="option" data-value="ja.html" data-full="日本語" data-code="JA" aria-selected="false">日本語</li>
+          <li role="option" data-value="ko.html" data-full="한국어" data-code="KO" aria-selected="false">한국어</li>
+          <li role="option" data-value="vn.html" data-full="Tiếng Việt" data-code="VN" aria-selected="false">Tiếng Việt</li>
+        </ul>
+      </div>
+      <button class="shareBtn" id="shareBtn" type="button" data-i18n-attr="aria-label:nav.share;title:nav.share" aria-label="Share" title="Share">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        <span class="shareTxt" data-i18n="nav.share">Share</span>
+      </button>
+      <button class="iconBtn" id="settingsBtn" type="button" aria-label="AI settings" title="AI settings" data-i18n-attr="aria-label:settings.aria;title:settings.aria" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7M16 7h4M4 17h3M12 17h8"/><circle cx="13.5" cy="7" r="2.2"/><circle cx="9.5" cy="17" r="2.2"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="game">
+    <section class="boardCol">
+      <div class="boards">
+        <div class="boardWrap">
+          <div class="boardHead"><h3 data-i18n="board.enemy">Enemy waters</h3><span id="enemyMeta">—</span></div>
+          <div class="boardShell">
+            <div class="gridWrap">
+              <div class="grid10" id="enemyGrid" aria-label="Enemy waters" data-i18n-attr="aria-label:board.enemy"></div>
+              <div class="gridOverlay" id="enemyOverlay" data-i18n="board.overlay">The AI hides its fleet</div>
+            </div>
+          </div>
+        </div>
+        <div class="boardWrap">
+          <div class="boardHead"><h3 data-i18n="board.own">Your fleet</h3><span id="ownMeta">—</span></div>
+          <div class="boardShell">
+            <div class="gridWrap">
+              <div class="grid10" id="ownGrid" aria-label="Your fleet" data-i18n-attr="aria-label:board.own"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tray" id="tray">
+        <div class="trayHead">
+          <h3 data-i18n="tray.title">Fleet setup</h3>
+          <span id="trayHint">Tap a square to place the Carrier</span>
+        </div>
+        <div class="fleetChips" id="fleetChips"></div>
+        <div class="trayActions">
+          <button class="btn ghost" id="rotateBtn" type="button" data-i18n="tray.rotate">Rotate</button>
+          <button class="btn ghost" id="randomBtn" type="button" data-i18n="tray.random">Random fleet</button>
+          <button class="btn ghost" id="clearBtn" type="button" data-i18n="tray.clear">Clear</button>
+          <button class="btn primary" id="startBtn" type="button" disabled data-i18n="tray.start">Start battle</button>
+        </div>
+      </div>
+
+      <div class="battleBar" id="battleBar" hidden>
+        <span class="badge" id="turnBadge" data-i18n="battle.yourShot">Your shot</span>
+        <span id="battleLine">You 0 shots · AI 0 shots</span>
+      </div>
+<!-- start of game -->
+<div class="sheet" id="startSheet" hidden>
+  <div class="sheetBackdrop"></div>
+  <div class="startPanel" role="dialog" aria-modal="true" aria-labelledby="startTitle">
+    <p class="startKicker" data-i18n="start.kicker">NavalStrike AI · 10 × 10</p>
+    <h2 class="startTitle" id="startTitle" data-i18n-html="start.titleHtml">Five ships each.<br><em>Who fires first?</em></h2>
+    <ul class="startRules">
+      <li data-i18n="start.rule1">Place your five ships on your grid — drag, tap or shuffle.</li>
+      <li data-i18n="start.rule2">Then trade shots; hits let you keep hunting, five hits sink a ship.</li>
+      <li data-i18n="start.rule3">Pick who fires the opening shot.</li>
+    </ul>
+    <div class="startPick">
+      <span data-i18n="start.first">First shot</span>
+      <div class="pickRow" id="firstRow">
+        <button class="pickBtn" type="button" data-first="you" aria-pressed="true" data-i18n="start.you">You</button>
+        <button class="pickBtn" type="button" data-first="ai" aria-pressed="false" data-i18n="start.ai">The AI</button>
+      </div>
+    </div>
+    <button class="btn primary" id="beginBtn" type="button" data-i18n="start.begin">Place your fleet</button>
+  </div>
+</div>
+    </section>
+
+    <aside class="side">
+      <div class="card">
+        <div class="turnHead">
+          <span class="turnDot" id="turnDot"></span>
+          <h2 id="turnChip" data-i18n="status.setup">Fleet setup</h2>
+          <span class="turnSub" id="turnSub" data-i18n="status.hideHint">Hide five ships</span>
+        </div>
+        <p class="thought" id="thought" hidden></p>
+        <div class="actions">
+          <button class="btn ghost" id="newBtn" type="button" data-i18n="new.btn">New game</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cardHead"><h3 data-i18n="fleets.title">Fleets</h3><span id="fleetCount">5 a side</span></div>
+        <div class="fleetCols">
+          <div>
+            <p class="fleetColTitle" data-i18n="fleets.yours">Yours</p>
+            <div class="fleetList" id="ownFleetList"></div>
+          </div>
+          <div>
+            <p class="fleetColTitle" data-i18n="fleets.ai">AI</p>
+            <div class="fleetList" id="aiFleetList"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cardHead"><h3 data-i18n="log.title">Shots</h3><span id="moveCount">0</span></div>
+        <ol class="mvList" id="moveList"></ol>
+      </div>
+
+      <div class="card aiCard">
+        <div class="cardHead"><h3 data-i18n="ai.title">AI opponent</h3><span id="aiBadge" data-i18n="ai.badgeLocal">Local</span></div>
+        <p class="aiLine" id="aiLine"></p>
+        <button class="linkBtn" id="aiSettingsBtn" type="button" data-i18n="ai.settingsBtn">AI settings</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="wrap footBar">
+  <div class="footIcons">
+    <button class="footIcon" id="footShare" type="button" data-i18n-attr="aria-label:foot.share;title:foot.share" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+    <button class="footIcon" data-contact-open type="button" data-i18n-attr="aria-label:foot.contact;title:foot.contact" aria-label="Contact" title="Contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></button>
+    <a class="footIcon" href="https://github.com/jctansg" target="_blank" rel="noopener" data-i18n-attr="aria-label:foot.gh;title:foot.gh" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.11-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+  </div>
+</footer>
+
+<!-- AI settings -->
+<div class="sheet" id="settingsSheet" hidden>
+  <div class="sheetBackdrop" data-close-settings></div>
+  <form class="sheetPanel" id="settingsForm" novalidate>
+    <div class="sheetHead">
+      <div>
+        <h2 data-i18n="settings.title">AI settings</h2>
+        <p data-i18n="settings.sub">Any OpenAI-compatible chat completions API: OpenAI, OpenRouter, Groq, LM Studio, Ollama, vLLM…</p>
+      </div>
+      <button class="closeBtn" type="button" data-close-settings aria-label="Close settings" data-i18n-attr="aria-label:settings.closeAria">✕</button>
+    </div>
+
+    <div class="field">
+      <label for="cfgUrl"><span data-i18n="settings.url">Base URL</span> <span>https://…</span></label>
+      <input class="input" id="cfgUrl" type="url" autocomplete="off" spellcheck="false" placeholder="https://api.openai.com/v1">
+      <p class="hintLine"><span data-i18n="settings.resolved">Resolved endpoint:</span> <code id="cfgResolved">—</code></p>
+    </div>
+
+    <div class="field">
+      <label for="cfgKey"><span data-i18n="settings.key">API key</span> <span data-i18n="settings.keyNote">stored in this browser</span></label>
+      <div class="keyRow">
+        <input class="input" id="cfgKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…">
+        <button class="btn ghost" id="toggleKey" type="button" data-i18n="settings.show">Show</button>
+      </div>
+      <p class="hintLine" data-i18n="settings.keyHint">Leave blank for local servers that need no auth.</p>
+    </div>
+
+    <div class="field">
+      <label for="cfgModel"><span data-i18n="settings.model">Model</span> <span data-i18n="settings.modelNote">exact id</span></label>
+      <div class="keyRow">
+        <input class="input" id="cfgModel" type="text" autocomplete="off" spellcheck="false" placeholder="gpt-4o-mini">
+        <button class="btn ghost" id="fetchModels" type="button" data-i18n="settings.list">List</button>
+      </div>
+      <div class="modelChips" id="modelChips" hidden></div>
+    </div>
+
+    <div class="field">
+      <label for="cfgTemp"><span data-i18n="settings.temp">Temperature</span> <span data-i18n="settings.tempNote">how boldly it plays</span></label>
+      <div class="sliderRow">
+        <input id="cfgTemp" type="range" min="0" max="1.2" step="0.05" value="0.3">
+        <span class="sliderVal" id="cfgTempVal">0.30</span>
+      </div>
+    </div>
+
+    <div class="sheetFoot">
+      <button class="btn ghost" id="testConn" type="button" data-i18n="settings.test">Test connection</button>
+      <button class="btn primary" type="submit" data-i18n="settings.save">Save settings</button>
+      <div class="testResult" id="testResult"></div>
+    </div>
+
+    <p class="privacy" data-i18n-html="settings.privacyHtml"><b>Privacy:</b> this page has no backend. Your API key is saved in this browser's localStorage and sent only to the endpoint you enter. <b>Every AI shot is checked</b> against the squares it has not fired at — an illegal call is refused and the model is asked again.</p>
+  </form>
+</div>
+
+<!-- end of game -->
+<div class="sheet" id="endDialog" hidden>
+  <div class="sheetBackdrop" data-close-end></div>
+  <div class="endPanel" role="dialog" aria-modal="true" aria-labelledby="endHeadline">
+    <p class="endKicker" id="endKicker" data-i18n="end.kickerLose">Fleet sunk</p>
+    <h2 id="endHeadline" data-i18n="end.headlineWin">You win</h2>
+    <p class="endBody" id="endBody"></p>
+    <div class="endActions">
+      <button class="btn ghost" id="endClose" type="button" data-i18n="end.close">Close</button>
+      <button class="btn primary" id="endNew" type="button" data-i18n="end.new">Play again</button>
+    </div>
+    <p class="endHint" data-i18n="end.hint">Close to look at the final grids.</p>
+  </div>
+</div>
+
+
+<!-- contact -->
+<div class="sheet" id="contactSheet" hidden>
+  <div class="sheetBackdrop" data-close-contact></div>
+  <form class="sheetPanel contactPanel" id="contactForm" novalidate>
+    <div class="sheetHead">
+      <div>
+        <h2 data-i18n="contact.title">Contact</h2>
+      </div>
+      <button class="closeBtn" type="button" data-close-contact aria-label="Close" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <label class="cField"><span data-i18n="contact.name">Name</span>
+      <input class="input" id="cfName" name="name" type="text" required maxlength="100" autocomplete="name">
+    </label>
+    <label class="cField"><span data-i18n="contact.email">Email</span>
+      <input class="input" id="cfEmail" name="email" type="email" required maxlength="200" autocomplete="email">
+    </label>
+    <label class="cField"><span data-i18n="contact.message">Message</span>
+      <textarea class="input" id="cfMessage" name="message" rows="5" required minlength="10" maxlength="5000"></textarea>
+    </label>
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn primary cSend" id="cfSend" type="submit"><span data-i18n="contact.send">Send</span></button>
+    <p class="cStatus" id="contactStatus" role="status" hidden></p>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="app.js"></script>
+<script>
+  // Register the service worker so the app shell and fonts are cached
+  // and the page keeps working without an internet connection. AI calls
+  // still go straight to the user's own endpoint.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
